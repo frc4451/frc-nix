@@ -155,6 +155,7 @@ buildNpmPackage (finalAttrs: {
     maintainers = with frc-nix-maintainers; [
       taciturnaxolotl
       me-it-is
+      blaze-developer
     ];
     platforms = [
       "x86_64-linux"
