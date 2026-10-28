@@ -1,0 +1,2 @@
+# Allows Limelight Hardware Manager write access to hardware for flashing devices
+SUBSYSTEM=="block", ATTRS{idVendor}=="0a5c", ATTRS{idProduct}=="0104", TAG+="uaccess"
