@@ -44,18 +44,18 @@
 }:
 let
   pname = "rev-hardware-client-2";
-  version = "1.4.3";
+  version = "1.4.7";
   mainProgram = "rev-hardware-client";
 
   arch =
     {
       x86_64-linux = {
         name = "amd64";
-        hash = "sha256-aeiwKI0O95J1rE9/uGEg7Jg8xO9Pd4fPdz/ITYITfOU=";
+        hash = "sha256-26uIwNFsoXYrmn+ey8ASLdwkFDYw2JfkgNWDNSfKqEI=";
       };
       aarch64-linux = {
         name = "aarch64";
-        hash = "sha256-2nFrPnKik5WKBM59oOIvsEAf+tIi1FeAqrE1RodaJf4=";
+        hash = "sha256-/YcXH8fR7pftP2NTiWKrOodZQDc7AK+aqVLbQ+PNGnI=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
