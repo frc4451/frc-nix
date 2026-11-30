@@ -64,6 +64,7 @@ appimageTools.wrapType2 (finalAttrs: {
     mainProgram = "limelight-hardware-manager";
     description = "Hardware management utility for Limelight devices";
     homepage = "https://docs.limelightvision.io";
+    downloadPage = "https://github.com/wpilibsuite/SystemcoreTesting"; # Distributed here during Systemcore pre-release period
     license = lib.licenses.unfree;
     maintainers = with frc-nix-maintainers; [ blaze-developer ];
     platforms = [
