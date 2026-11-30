@@ -8,7 +8,6 @@
   libGL,
   libx11,
   libxtst,
-  gtk2,
   copyDesktopItems,
   makeDesktopItem,
 }:
@@ -75,7 +74,6 @@ lib.extendMkDerivation {
           libGL
           libx11
           libxtst
-          gtk2
         ]
         ++ extraLibs
       );
@@ -136,6 +134,8 @@ lib.extendMkDerivation {
           "aarch64-darwin"
         ];
         license = lib.licenses.bsd3;
+        # Added 2026-11-29
+        problems.removal.message = "${humanName} will be removed from WPILib in 2027. If you still need to use it, please use the `season/2026` branch of https://github.com/frc4451/frc-nix";
       }
       // meta;
     };
