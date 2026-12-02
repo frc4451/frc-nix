@@ -44,9 +44,11 @@
         pkgs:
         pkgs.lib.filterAttrs (_: v: pkgs.lib.isDerivation v) (
           let
-            packages = self.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+            all = self.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+            packages = removeAttrs all (builtins.attrNames (import ./aliases.nix));
+            wpilib = removeAttrs all.wpilib (builtins.attrNames (import ./aliases.nix).wpilib);
           in
-          packages // packages.wpilib
+          packages // wpilib
         )
       );
 
