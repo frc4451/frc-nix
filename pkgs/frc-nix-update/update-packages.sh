@@ -105,10 +105,10 @@ get_wpilib_latest() {
     local branch="${1:-release}"
     verbose "Fetching latest WPILib version from Maven..."
     local latest
-    latest=$(curl -s "https://frcmaven.wpi.edu/artifactory/api/storage/$branch/edu/wpi/first/wpilibj/wpilibj-java" | \
+    latest=$(curl -s "https://frcmaven.wpi.edu/artifactory/api/storage/$branch/org/wpilib/wpilibj/wpilibj-java" | \
         jq -r '.children[] | select(.folder == true) | .uri' | \
         sed 's|^/||; s|/$||' | \
-        grep -v 'beta\|alpha\|rc' | \
+        grep -v 'rc' | \
         sort -V | \
         tail -1)
     verbose "Latest WPILib version: $latest"
@@ -294,12 +294,6 @@ fetch_github_hashes() {
             hash=$(nix hash convert --hash-algo sha256 --to sri "$hash" | tr -d '\n')
             echo "hash = \"$hash\";"
             ;;
-        "wpilib-utility")
-            local url="https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${version}/wpilibutility-linux.tar.gz"
-            local hash
-            hash=$(fetch_url_hash "$url")
-            echo "hash = \"$hash\";"
-            ;;
         "FirstDriverStation")
             local base_url="https://github.com/wpilibsuite/FirstDriverStation-Public/releases/download/v${version}"
             local hash_x64 hash_arm64
@@ -317,7 +311,7 @@ fetch_wpilib_hashes() {
     local version="$2"
     local branch="${3:-release}"
 
-    local program_url="https://frcmaven.wpi.edu/artifactory/api/storage/${branch}/edu/wpi/first/tools/${tool}/${version}"
+    local program_url="https://frcmaven.wpi.edu/artifactory/api/storage/${branch}/org/wpilib/tools/${tool}/${version}"
     local program_response
     program_response=$(curl -s "$program_url")
 
@@ -331,7 +325,7 @@ fetch_wpilib_hashes() {
         [[ "$file_uri" == *windows* ]] && continue
         [[ "$file_uri" == *win* ]] && continue
 
-        local file_url="https://frcmaven.wpi.edu/artifactory/api/storage/${branch}/edu/wpi/first/tools/${tool}/${version}${file_uri}"
+        local file_url="https://frcmaven.wpi.edu/artifactory/api/storage/${branch}/org/wpilib/tools/${tool}/${version}${file_uri}"
         local file_response
         file_response=$(curl -s "$file_url")
 
@@ -620,7 +614,6 @@ update_all_packages() {
         ["elastic-dashboard"]="Gold872/elastic_dashboard:pkgs/elastic-dashboard/package.nix:Elastic"
         ["pathplanner"]="mjansen4857/pathplanner:pkgs/pathplanner/package.nix:PathPlanner"
         ["vscode-wpilib"]="wpilibsuite/vscode-wpilib:pkgs/wpilib/vscode-wpilib.nix:vscode-wpilib"
-        ["wpilib-utility"]="wpilibsuite/vscode-wpilib:pkgs/wpilib/wpilib-utility.nix:wpilib-utility"
         ["firstdriverstation"]="wpilibsuite/FirstDriverStation-Public:pkgs/wpilib/firstdriverstation/package.nix:FirstDriverStation"
     )
 
@@ -638,11 +631,6 @@ update_all_packages() {
         ["glass"]="pkgs/wpilib/glass.nix:Glass"
         ["datalogtool"]="pkgs/wpilib/datalogtool.nix:DataLogTool"
         ["outlineviewer"]="pkgs/wpilib/outlineviewer.nix:OutlineViewer"
-        ["pathweaver"]="pkgs/wpilib/pathweaver.nix:PathWeaver"
-        ["roborioteamnumbersetter"]="pkgs/wpilib/roborioteamnumbersetter.nix:roboRIOTeamNumberSetter"
-        ["robotbuilder"]="pkgs/wpilib/robotbuilder.nix:RobotBuilder"
-        ["shuffleboard"]="pkgs/wpilib/shuffleboard.nix:Shuffleboard"
-        ["smartdashboard"]="pkgs/wpilib/smartdashboard.nix:SmartDashboard"
         ["sysid"]="pkgs/wpilib/sysid.nix:SysId"
         ["wpical"]="pkgs/wpilib/wpical.nix:wpical"
     )
