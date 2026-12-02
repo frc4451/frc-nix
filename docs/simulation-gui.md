@@ -1,10 +1,14 @@
-# Why doesn't my Simulation GUI work?
+# Why doesn't my simulation work?
 
-The simgui in WPILib is kinda weird. For Java a couple prerequisites must be met for it to launch:
+For a Java robot project, a couple prerequisites must be met for the WPILib Simulation and GUI to launch:
 
 ## 1) Proper JDK
 
-You must be using the proper JDK which is normally the JDK that comes in the WPILib installer, sadly it is not currently packaged by this project. Once you have it installed, set `$JAVA_HOME` to it's location, from your shell `export JAVA_HOME="$HOME"/wpilib/2025/jdk/` should normally suffice.
+You must be using the correct JDK for your version of WPILib. WPILib uses different versions of the Temurin JDK.
+
+You can get this by either installing the correct version of the Temurin JDK for your WPILib version (WPILib 2027 uses Temurin JDK 26), or extracting it from the WPILib installer, available on the WPILib downloads page.
+
+Once you have the correct JDK, set `$JAVA_HOME` to it's location.
 
 ## 2) Simgui Enabled
 
@@ -14,16 +18,18 @@ You must be using the proper JDK which is normally the JDK that comes in the WPI
 
 ## 3) Env Setup
 
-You can either set these up in your shell by sourcing a script similar to the one below (this script assumes that you are in the root of your project directory when being ran) or mak
+You can set up environment variables in a nix development shell, or by sourcing a script similar to the one below.
+
+This script assumes that you are in the root of your project directory when being ran:
 
 ```sh
 export HALSIM_EXTENSIONS="$PWD"/build/jni/release/libhalsim_gui.so # if not setting up build.gradle
-export JAVA_HOME="$HOME"/wpilib/2025/jdk/
+export JAVA_HOME="$HOME"/wpilib/YYYY/jdk/
 ```
 
 ## 4) 🎉
 
-`./gradlew simulateJava`
+Run the simulation with `./gradlew run`.
 
 ## 5) Troubleshooting
 
@@ -36,5 +42,17 @@ programs.nix-ld = {
     ...,
     libGL,
   ];
+};
+```
+
+If you get `java: entrygroup.c:303: avahi_entry_group_is_empty: Assertion ``group' failed`, you must enable avahi with user publishing.
+
+```nix
+services.avahi.settings = {
+  enable = true;
+  publish = {
+    disable-user-service-publishing = false;
+    publish-addresses = true;
+  };
 };
 ```
