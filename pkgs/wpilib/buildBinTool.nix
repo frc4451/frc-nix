@@ -8,9 +8,26 @@
   copyDesktopItems,
   makeDesktopItem,
   makeWrapper,
+  vulkan-loader,
   libGL,
   libx11,
+  libxkbcommon,
+  libusb1,
+  libxcursor,
+  libxi,
+  libxfixes,
+  libxrandr,
+  libxscrnsaver,
+  libxtst,
+  wayland,
+  alsa-lib,
+  pipewire,
+  libpulseaudio,
+  libjack2,
+  sndio,
   zenity,
+  udev,
+  libdecor
 }:
 lib.extendMkDerivation {
   constructDrv = stdenv.mkDerivation;
@@ -68,8 +85,25 @@ lib.extendMkDerivation {
 
       libraries = [
         stdenv.cc.cc
+        libusb1
+        udev
+        vulkan-loader
         libGL
         libx11
+        libxkbcommon
+        libxcursor
+        libxi
+        libxfixes
+        libxrandr
+        libxscrnsaver
+        libxtst
+        wayland
+        alsa-lib
+        libpulseaudio
+        pipewire
+        libjack2
+        sndio
+        libdecor
       ]
       ++ extraLibs;
 
@@ -92,6 +126,11 @@ lib.extendMkDerivation {
       ]
       ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
         autoPatchelfHook
+      ];
+
+      autoPatchelfIgnoreMissingDeps = [
+        "libsteam_api.so"
+        "libGLES_CM.so.1"
       ];
 
       buildInputs = libraries;

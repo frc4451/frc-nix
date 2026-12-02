@@ -34,8 +34,8 @@ in
     };
   }
 */
-pkgs.lib.packagesFromDirectoryRecursive {
+pkgs.lib.recursiveUpdate (pkgs.lib.packagesFromDirectoryRecursive {
   callPackage = pkgs.newScope { inherit frc-nix-maintainers; };
   newScope = extra: pkgs.newScope ({ inherit frc-nix-maintainers; } // extra);
   directory = ./pkgs;
-}
+}) (import ./aliases.nix)
