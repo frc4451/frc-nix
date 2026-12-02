@@ -10,13 +10,12 @@ buildBinTool {
   humanName = "SysId";
 
   artifactHashes = {
-    linuxarm32 = "sha256-UKYAdrXLoUyUy0mWKMy/9Bh5k/SiCVQTWASpfZqO+/A=";
-    linuxarm64 = "sha256-jhrH+pkB9baFXNo7IxDevqbb0HCw2piElFZT9k1fVKE=";
-    linuxx86-64 = "sha256-B0tK+h4nZF/rjMCyhne1r5akznAmhQ/K5EHNqGsIk6M=";
-    osxuniversal = "sha256-8IVaCeERB/FkpqQSZxUc+ReqMV75fufIyPJ+G2tJ9C4=";
+    linuxarm64 = "sha256-27NEUd3XoBVnWXdjOz/oAaIQz+00wR3aNrFB5yx6lz4=";
+    linuxx86-64 = "sha256-Urm/oS5QsUnZE35AHz2ZPMw+2ewnaP8002sZCOwURhY=";
+    osxuniversal = "sha256-ykfvFerA9zD5dT7Q58d7/U7HlY9Ofs6mh2BxkvVDIgY=";
   };
 
-  iconPng = "${allwpilibSources}/sysid/src/main/native/resources/sysid-512.png";
+  iconPng = "${allwpilibSources}/tools/sysid/src/main/native/resources/sysid-512.png";
 
   meta = {
     description = "A tool for performing system identification on FRC robots";

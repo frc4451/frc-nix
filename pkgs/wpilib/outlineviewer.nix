@@ -10,13 +10,12 @@ buildBinTool {
   humanName = "OutlineViewer";
 
   artifactHashes = {
-    linuxarm32 = "sha256-RsovbQk9ORIYkDohaRg8kt7UK5gy2RngmYcRJ6yAj0Q=";
-    linuxarm64 = "sha256-uABScngg0PUQIBT512W8zS4VbwnHJUUCz0rCEqXErGo=";
-    linuxx86-64 = "sha256-GlSi4vRJcSrP/OHsDkwuqWllkQ0Y0yu8vA4dCACUy0I=";
-    osxuniversal = "sha256-v73JEeHMc2/ctnp0+93SQ6paHaFwOR1gKtE62PQEdds=";
+    linuxarm64 = "sha256-Wgsh8FCvFcSkfmPMZ4JfT/bvcBaWQO317g92RkgTVMQ=";
+    linuxx86-64 = "sha256-EJ+8MTpz2KdOyCldx2DrskFFK4m9jbdy88g7Xu7UeZM=";
+    osxuniversal = "sha256-z4M/IfZ2BoOTAEAHxmtM9R1CVSOplHMTR+vf/jZIyjY=";
   };
 
-  iconPng = "${allwpilibSources}/outlineviewer/src/main/native/resources/ov-512.png";
+  iconPng = "${allwpilibSources}/tools/outlineviewer/src/main/native/resources/ov-512.png";
 
   meta = {
     description = "A utility used to view, modify and add to the contents of NetworkTables";
