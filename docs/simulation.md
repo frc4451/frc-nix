@@ -6,7 +6,7 @@ For a Java robot project, a couple prerequisites must be met for the WPILib Simu
 
 You must be using the correct JDK for your version of WPILib. WPILib uses different versions of the Temurin JDK.
 
-You can get this by either installing the correct version of the Temurin JDK for your WPILib version (WPILib 2027 uses Temurin JDK 26), or extracting it from the WPILib installer, available on the WPILib downloads page.
+You can get this by either installing the correct version of the Temurin JDK for your WPILib version (WPILib 2027 uses Temurin JDK 25), or extracting it from the WPILib installer, available on the WPILib downloads page.
 
 Once you have the correct JDK, set `$JAVA_HOME` to it's location.
 
