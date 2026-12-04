@@ -18,7 +18,7 @@ This repository includes automated package updates:
 
 ## Docs
 
-- [Why doesn't my Simulation GUI work?](/docs/simulation-gui.md)
+- [Why doesn't my simulation work?](/docs/simulation.md)
 - [FIRST Driver Station (NixOS)](/docs/firstdriverstation.md)
 - [Limelight Hardware Manager](/docs/limelight-hardware-manager.md)
 - [AdvantageScope XR](/docs/advantagescopexr.md)
