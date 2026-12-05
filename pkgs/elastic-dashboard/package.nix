@@ -13,11 +13,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "elastic-dashboard";
-  version = "2027.0.0-alpha10";
+  version = "2026.1.2";
 
   src = fetchurl {
     url = "https://github.com/Gold872/elastic_dashboard/releases/download/v${version}/Elastic-Linux.zip";
-    hash = "sha256-RQxhf80s1hHhzXzpXBi8f5/PNowRKmCJr7eGXeWYAAw=";
+    hash = "sha256-YQO3D+F4jO5JKZFvj4uZh+/jz0aarxIvR87PuD9iZ8E=";
   };
 
   nativeBuildInputs = [
