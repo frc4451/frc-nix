@@ -40,18 +40,19 @@
 }:
 let
   pname = "advantagescope";
-  version = "26.0.2";
+  version = "27.0.0-beta-1";
 
   src = fetchFromGitHub {
     owner = "Mechanical-Advantage";
     repo = "AdvantageScope";
     tag = "v${version}";
-    hash = "sha256-w12dxJyR+HmCKb1TE+W5qfd1Uyf+wam0AGachv7UbjI=";
+    hash = "sha256-llBMcVBswT1m5xp2c8xmRiihce74aruoSbtYXZy5xBs=";
   };
 
   patches = [
     ./0001-change-build-targets.patch
     ./0001-fix-wasm-compile.patch
+    ./0001-switch-tiny-popup-menu-to-patch-with-package-lock.json.patch
     ./0001-switch-youtube-dl-to-patch-with-package-lock.json.patch
     ./0002-use-yt-dlp-from-path.patch # https://github.com/Mechanical-Advantage/AdvantageScope/pull/460
     ./0002-include-distribution-marker.patch
@@ -70,7 +71,7 @@ let
   docs = callPackage ./docs.nix fetchersAtters;
   licenses = callPackage ./licenses.nix fetchersAtters;
   tesseract = callPackage ./tesseract-lang.nix fetchersAtters;
-  npmDepsHash = "sha256-+ounOAUnYv8RqYPS6VxZHSmIRXGJ6D+iFcr/0MKGu0c=";
+  npmDepsHash = "sha256-Yq5Vtx89FlKMWg0E7BiWiClf5l/q/gnbeUTVN7MXEYo=";
 
   system = stdenv.hostPlatform.system;
 
@@ -118,7 +119,7 @@ buildNpmPackage (finalAttrs: {
     mkdir -p $out/share/${pname}
     cp -r ./dist/${finalOutDir}/. $out/share/${pname}
 
-    install -Dm444 "${src}"/icons/app/app-icons-linux/icon_512x512.png "$out"/share/pixmaps/${pname}.png
+    install -Dm444 "${src}"/icons/app/app-icons-linux/512x512.png "$out"/share/pixmaps/${pname}.png
 
     runHook postInstall
   '';
@@ -155,6 +156,7 @@ buildNpmPackage (finalAttrs: {
     maintainers = with frc-nix-maintainers; [
       taciturnaxolotl
       me-it-is
+      blaze-developer
     ];
     platforms = [
       "x86_64-linux"
