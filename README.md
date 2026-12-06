@@ -12,7 +12,7 @@ nix run github:frc4451/frc-nix#sysid # or glass, pathplanner, datalogtool, etc.
 
 This repository includes automated package updates:
 
-- **Auto-updates**: GitHub Actions runs daily to check for package updates
+- **Auto-updates**: GitHub Actions can run daily to check for package updates
 - **Manual updates**: `nix run .#frc-nix-update` (updates to latest versions + formats files)
 - **Dry run**: `nix run .#frc-nix-update -- --dry-run` (preview updates)
 
