@@ -8,9 +8,26 @@
   copyDesktopItems,
   makeDesktopItem,
   makeWrapper,
+  vulkan-loader,
   libGL,
   libx11,
+  libxkbcommon,
+  libusb1,
+  libxcursor,
+  libxi,
+  libxfixes,
+  libxrandr,
+  libxscrnsaver,
+  libxtst,
+  wayland,
+  alsa-lib,
+  pipewire,
+  libpulseaudio,
+  libjack2,
+  sndio,
   zenity,
+  udev,
+  libdecor,
 }:
 lib.extendMkDerivation {
   constructDrv = stdenv.mkDerivation;
@@ -34,15 +51,10 @@ lib.extendMkDerivation {
       ...
     }@args:
     let
-      inherit (allwpilibSources) branch;
-      inherit (allwpilibSources.native) version;
+      inherit (allwpilibSources) branch version;
 
       wpilibSystem =
         let
-          linuxarm32 = {
-            os = "linux";
-            arch = "arm32";
-          };
           linuxarm64 = {
             os = "linux";
             arch = "arm64";
@@ -59,8 +71,6 @@ lib.extendMkDerivation {
         {
           x86_64-linux = linuxx86-64;
           aarch64-linux = linuxarm64;
-          armv7l-linux = linuxarm32;
-          armv6l-linux = linuxarm32;
           x86_64-darwin = osxuniversal;
           aarch64-darwin = osxuniversal;
         }
@@ -68,8 +78,25 @@ lib.extendMkDerivation {
 
       libraries = [
         stdenv.cc.cc
+        libusb1
+        udev
+        vulkan-loader
         libGL
         libx11
+        libxkbcommon
+        libxcursor
+        libxi
+        libxfixes
+        libxrandr
+        libxscrnsaver
+        libxtst
+        wayland
+        alsa-lib
+        libpulseaudio
+        pipewire
+        libjack2
+        sndio
+        libdecor
       ]
       ++ extraLibs;
 
@@ -79,7 +106,7 @@ lib.extendMkDerivation {
       inherit pname version;
 
       src = fetchurl {
-        url = "https://frcmaven.wpi.edu/artifactory/${branch}/edu/wpi/first/tools/${humanName}/${version}/${humanName}-${version}-${wpilibSystem.os}${wpilibSystem.arch}.zip";
+        url = "https://frcmaven.wpi.edu/artifactory/${branch}/org/wpilib/tools/${humanName}/${version}/${humanName}-${version}-${wpilibSystem.os}${wpilibSystem.arch}.zip";
         hash =
           artifactHashes."${wpilibSystem.os}${wpilibSystem.arch}"
             or (throw "No hash for ${wpilibSystem.os}${wpilibSystem.arch}");
@@ -92,6 +119,11 @@ lib.extendMkDerivation {
       ]
       ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
         autoPatchelfHook
+      ];
+
+      autoPatchelfIgnoreMissingDeps = [
+        "libsteam_api.so"
+        "libGLES_CM.so.1"
       ];
 
       buildInputs = libraries;
