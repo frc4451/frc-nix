@@ -1,9 +1,10 @@
 name: Auto-update FRC packages
 
 on:
-  schedule:
-    # Run daily at 6 AM EST (11 AM UTC)
-    - cron: "0 11 * * *"
+  # temporarily disabled schedule during pre-release period (added 2026-12-06)
+  # schedule:
+  #   # Run daily at 6 AM EST (11 AM UTC)
+  #   - cron: "0 11 * * *"
   workflow_dispatch: # Allow manual triggering
 
 permissions:
