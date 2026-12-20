@@ -11,9 +11,9 @@ buildBinTool {
   humanName = "wpical";
 
   artifactHashes = {
-    linuxarm64 = "sha256-WPBtdSA/40Z5pMtBqcj0h/458rptEsdLJmVWCTyGREI=";
-    linuxx86-64 = "sha256-DTakvD4ZaIXF0YmzqnIGqPrpTyktUhwHoG7t7sOEvK0=";
-    osxuniversal = "sha256-9xEsfdJ8w4LMMtB1uKjjE221DFAKPwSYXryNwCUzEcY=";
+    linuxarm64 = "sha256-wXWhbCWxqWMVnPKBogSpfIlPjvEy7tdIxy2u7qlhcUc=";
+    linuxx86-64 = "sha256-xdFPk1AFXp+ETD+pbu7ObFVhzqB6KN2kfpt559R1T7Q=";
+    osxuniversal = "sha256-ES8TsccVI8xs5dAY9F2ONK1KeaD2mgcLLMVPbi3kB38=";
   };
 
   extraLibs = [ gfortran.cc ];

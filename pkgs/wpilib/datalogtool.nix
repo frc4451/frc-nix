@@ -10,9 +10,9 @@ buildBinTool {
   humanName = "DataLogTool";
 
   artifactHashes = {
-    linuxarm64 = "sha256-j7B2wwAkPvviH0+Jj3lUjl0zh4Yxz7VmQHVn6kDA1KM=";
-    linuxx86-64 = "sha256-x63Y9k5IRrabTffjDlg6IeZiLVDMO+9m2c9NMalEssY=";
-    osxuniversal = "sha256-v3Ys/D1XiKluJisoNmpV56eUEQ42bur7zckkmjgkuXI=";
+    linuxarm64 = "sha256-TEIU9oo9Xa9r4XMwuEwGLxOpudWzSFzhWnzp4Oxzl7U=";
+    linuxx86-64 = "sha256-updSI2hF5JJ66+Fzk28XN5BJC99XSDoFVqgmBi07knA=";
+    osxuniversal = "sha256-MGXMej9/IkxzfQCkqKlqZ8SASwNOyzzlLOSlAlIAtlo=";
   };
 
   iconPng = "${allwpilibSources}/tools/datalogtool/src/main/native/resources/dlt-512.png";

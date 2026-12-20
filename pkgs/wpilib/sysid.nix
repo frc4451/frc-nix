@@ -10,9 +10,9 @@ buildBinTool {
   humanName = "SysId";
 
   artifactHashes = {
-    linuxarm64 = "sha256-27NEUd3XoBVnWXdjOz/oAaIQz+00wR3aNrFB5yx6lz4=";
-    linuxx86-64 = "sha256-Urm/oS5QsUnZE35AHz2ZPMw+2ewnaP8002sZCOwURhY=";
-    osxuniversal = "sha256-ykfvFerA9zD5dT7Q58d7/U7HlY9Ofs6mh2BxkvVDIgY=";
+    linuxarm64 = "sha256-fwQ6XqeoILrKduFYKq7J1pQYVLkGFcgHhxIGKwkPojk=";
+    linuxx86-64 = "sha256-WqF2lCbqkBflseG+GzClSr9D4TgCPQSUEd/3cxyH2bs=";
+    osxuniversal = "sha256-hn+R9KKQSJlgo20t2AZL/MZ/AmYovc+fPx9oQVfHexk=";
   };
 
   iconPng = "${allwpilibSources}/tools/sysid/src/main/native/resources/sysid-512.png";
