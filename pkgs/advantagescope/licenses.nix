@@ -34,7 +34,7 @@ buildNpmPackage (finalAttrs: {
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
-  outputHash = "sha256-P/ntPmTFm0LLNnAWGyNmRWin3n1yz8D8QZgnLPon1xk=";
+  outputHash = "sha256-cPcUNjIvbdBfuShs/h5GtVCejxlgNBismWQYTTFWn7I=";
 
   buildInputs = [ nodejs ];
 })

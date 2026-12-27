@@ -40,13 +40,13 @@
 }:
 let
   pname = "advantagescope";
-  version = "27.0.0-beta-1";
+  version = "27.0.0-beta-2";
 
   src = fetchFromGitHub {
     owner = "Mechanical-Advantage";
     repo = "AdvantageScope";
     tag = "v${version}";
-    hash = "sha256-llBMcVBswT1m5xp2c8xmRiihce74aruoSbtYXZy5xBs=";
+    hash = "sha256-v+dtJCE9r4bjOZ/5WzjloWGf9loiJ48lOtWi3qbvv/w=";
   };
 
   patches = [
@@ -71,7 +71,7 @@ let
   docs = callPackage ./docs.nix fetchersAtters;
   licenses = callPackage ./licenses.nix fetchersAtters;
   tesseract = callPackage ./tesseract-lang.nix fetchersAtters;
-  npmDepsHash = "sha256-Yq5Vtx89FlKMWg0E7BiWiClf5l/q/gnbeUTVN7MXEYo=";
+  npmDepsHash = "sha256-2+h7K9WwDBF71hu3iMfmEyYwXQfk/tmhBGruuwW2fp4=";
 
   system = stdenv.hostPlatform.system;
 

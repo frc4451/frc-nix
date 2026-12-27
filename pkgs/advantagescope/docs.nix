@@ -10,7 +10,7 @@ buildNpmPackage (finalAttrs: {
   inherit version src;
 
   sourceRoot = "${finalAttrs.src.name}/docs";
-  npmDepsHash = "sha256-5PSdhBflI4wYsWQHGPmmga5vitZ/DqvNV11Kc6i3EdY=";
+  npmDepsHash = "sha256-vJBMxm6wQt1VJx/27N3M4pe1bX3PtWszxr33qFQMGeM=";
 
   buildPhase = ''
     npm run build-embed
