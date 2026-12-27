@@ -13,11 +13,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "elastic-dashboard";
-  version = "2027.0.0-alpha10";
+  version = "2027.0.0-beta1";
 
   src = fetchurl {
     url = "https://github.com/Gold872/elastic_dashboard/releases/download/v${version}/Elastic-Linux.zip";
-    hash = "sha256-RQxhf80s1hHhzXzpXBi8f5/PNowRKmCJr7eGXeWYAAw=";
+    hash = "sha256-7QCms8KNl6s4jJHD+jVDYJvuAInfhYXyEXK2hGn7DAs=";
   };
 
   nativeBuildInputs = [
@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
     copyDesktopItems
     unzip
+  ];
+
+  autoPatchelfIgnoreMissingDeps = [
+    "libjvm.so"
   ];
 
   buildInputs = [
