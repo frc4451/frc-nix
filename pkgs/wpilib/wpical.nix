@@ -11,15 +11,14 @@ buildBinTool {
   humanName = "wpical";
 
   artifactHashes = {
-    linuxarm32 = "sha256-uJZ1SYXIL7vMJpbFq3EKYLF0h2Z6WlqXAYWQCHbiAuQ=";
-    linuxarm64 = "sha256-DMnmRb15U/OA+/9PCMigYPQxtvhOX2evDId0PRZtWwU=";
-    linuxx86-64 = "sha256-SZUMfWHRiad8IopJPe/+NV1eyw6EUwD4Z0T9n9LgKTM=";
-    osxuniversal = "sha256-yPiOvBfj/UuLBE/gVStRfUiIEjpsGH5UYVAvbg39miE=";
+    linuxarm64 = "sha256-wXWhbCWxqWMVnPKBogSpfIlPjvEy7tdIxy2u7qlhcUc=";
+    linuxx86-64 = "sha256-xdFPk1AFXp+ETD+pbu7ObFVhzqB6KN2kfpt559R1T7Q=";
+    osxuniversal = "sha256-ES8TsccVI8xs5dAY9F2ONK1KeaD2mgcLLMVPbi3kB38=";
   };
 
   extraLibs = [ gfortran.cc ];
 
-  iconPng = "${allwpilibSources}/wpical/src/main/native/resources/wpical-512.png";
+  iconPng = "${allwpilibSources}/tools/wpical/src/main/native/resources/wpical-512.png";
 
   meta = {
     description = "Field Calibration Tool";
