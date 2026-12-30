@@ -5,14 +5,14 @@
   frc-nix-maintainers,
 }:
 vscode-utils.buildVscodeExtension rec {
-  version = "2027.0.0-alpha-8";
+  version = "2027.1.1-beta-1";
 
   pname = "${vscodeExtPublisher}-${vscodeExtName}";
   name = "${vscodeExtPublisher}-${vscodeExtName}-${version}";
 
   src = fetchurl {
     url = "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${version}/vscode-wpilib-${version}.vsix";
-    hash = "sha256-IfDyFBj/rYZ8dj1rO/KsKZ+aS3qNQcGKnK/jJP3t6sQ=";
+    hash = "sha256-r0zgux9pmTIzkANNRdNWvxDeN0agAZTIGpIpd7Zk2no=";
   };
 
   # VSCode Metadata
